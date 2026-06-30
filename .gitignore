@@ -1,0 +1,25 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Flask/SQLAlchemy databases
+*.db
+*.sqlite
+instance/
+
+# Environments
+.env
+.venv
+venv/
+env/
+
+# Large media files
+*.mp4
+*.zip
+*.avi
+*.mkv
+
+# OS files
+.DS_Store
+Thumbs.db

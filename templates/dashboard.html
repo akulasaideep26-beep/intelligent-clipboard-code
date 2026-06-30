@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>📊 Dashboard</h1>
+<ul class="list-group">
+    <li class="list-group-item">Total Clips: {{ total }}</li>
+    <li class="list-group-item">Pinned Clips: {{ pinned }}</li>
+    <li class="list-group-item">Favorites: {{ favorites }}</li>
+    <li class="list-group-item">Last Copied: {% if last %}{{ last.timestamp }}{% else %}None{% endif %}</li>
+</ul>
+<a href="{{ url_for('index') }}" class="btn btn-primary mt-3">Back to History</a>
+{% endblock %}

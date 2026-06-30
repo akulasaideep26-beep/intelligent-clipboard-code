@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="mb-4">📋 Clipboard History</h1>
+
+<form method="GET" action="{{ url_for('index') }}" class="d-flex mb-3">
+    <input type="text" class="form-control me-2" name="q" placeholder="Search history..." value="{{ query }}">
+    <button class="btn btn-primary" type="submit">Search</button>
+    {% if query %}
+        <a href="{{ url_for('index') }}" class="btn btn-secondary ms-2">Clear</a>
+    {% endif %}
+</form>
+
+{% for entry in entries %}
+<div class="clip-card">
+    <p>{{ entry.content }}</p>
+    <small>{{ entry.timestamp }}</small><br>
+
+    <!-- Pin / Unpin -->
+    {% if entry.pinned %}
+        <a href="{{ url_for('unpin_clip', id=entry.id) }}" class="btn btn-warning btn-sm">📌 Unpin</a>
+    {% else %}
+        <a href="{{ url_for('pin_clip', id=entry.id) }}" class="btn btn-outline-warning btn-sm">📌 Pin</a>
+    {% endif %}
+
+    <!-- Favorite / Unfavorite -->
+    {% if entry.favorite %}
+        <a href="{{ url_for('unfavorite_clip', id=entry.id) }}" class="btn btn-info btn-sm">⭐ Unfavorite</a>
+    {% else %}
+        <a href="{{ url_for('favorite_clip', id=entry.id) }}" class="btn btn-outline-info btn-sm">⭐ Favorite</a>
+    {% endif %}
+
+    <a href="{{ url_for('delete_clip', id=entry.id) }}" class="btn btn-danger btn-sm">❌ Delete</a>
+    <button onclick="copyText(`{{ entry.content|escape }}`)" class="btn btn-success btn-sm">📋 Copy</button>
+</div>
+{% else %}
+<p>No entries found.</p>
+{% endfor %}
+{% endblock %}
